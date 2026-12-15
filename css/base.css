@@ -1,0 +1,38 @@
+/* Layout: TV game-show studio (deliberately single dark look for living-room screens).
+   Setup = presenter's desk page · Game = score strip, hex board stage, question desk · overlays for pause and match end */
+:root{
+  --stage:#0A0F2C; --stage-2:#131A47; --ink:#EEF0FF; --muted:#9AA3D3; --line:#28316B;
+  --hex:#1A2258; --hex-hi:#2C3786; --hex-line:#3B4799; --plate:#060920;
+  --g:#20C16D; --g-deep:#0D7A42; --o:#FF8A2B; --o-deep:#C3540A; --gold:#F5C451; --gold-deep:#B88A1E; --on:#FFFFFF; --danger:#FF6B6B;
+  --f-display:"Lalezar","Tajawal",system-ui,sans-serif;
+  --f-body:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  color-scheme:dark;
+}
+html,body{background:var(--stage)}
+body{color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;min-height:100%;
+  background:
+    radial-gradient(900px 520px at 50% -120px, rgba(120,140,255,.22), transparent 70%),
+    radial-gradient(600px 400px at 0% 100%, rgba(32,193,109,.10), transparent 70%),
+    radial-gradient(600px 400px at 100% 100%, rgba(255,138,43,.10), transparent 70%),
+    var(--stage);
+  background-attachment:fixed}
+.page{max-width:1280px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{display:flex;flex-direction:column;gap:18px}
+button{font:inherit}
+.btn{font-weight:700;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:9px 15px;cursor:pointer;line-height:1.2;transition:transform .12s,background .15s,border-color .15s}
+.btn:hover{border-color:var(--muted);background:rgba(255,255,255,.1)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1D1500}
+.btn.gold:hover{background:#FFD36B}
+.btn.ghost{background:none}
+.btn.big{font-size:19px;padding:14px 22px;border-radius:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:9px;padding:10px 12px;width:100%;box-sizing:border-box}
+input::placeholder,textarea::placeholder{color:#6F78A8}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+.note{font-size:14px;color:var(--muted);margin:0}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+

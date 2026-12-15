@@ -1,0 +1,10 @@
+#fx2{position:fixed;inset:0;pointer-events:none;z-index:55}
+.flashRed{position:fixed;inset:0;z-index:54;pointer-events:none;background:radial-gradient(circle,rgba(255,40,40,.0),rgba(160,0,0,.55));animation:flashR .7s ease-out forwards}
+@keyframes flashR{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+.quake{animation:quake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes quake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+.iconBtn{display:inline-flex;align-items:center;gap:6px}
+.iconBtn svg{width:18px;height:18px}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+html.tv .page{zoom:1.18}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

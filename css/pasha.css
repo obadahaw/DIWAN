@@ -1,0 +1,57 @@
+/* Labeeb character = pose sprites (stylised 3D look) + CSS puppet motion */
+.pasha{position:relative;flex:none;width:270px;aspect-ratio:409/412;display:block}
+.pashaBox.big .pasha{width:auto;height:min(560px,62vh);aspect-ratio:555/1167}
+.pashaBox.mini .pasha{width:92px;height:92px;aspect-ratio:1;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,214,120,.38),rgba(255,214,120,.06) 70%)}
+@media (max-width:680px){.pasha{width:190px}.pashaBox.big .pasha{height:min(430px,56vh)}}
+.bubble{position:relative;background:var(--sand);color:var(--sand-ink);border-radius:18px;padding:10px 16px;font-weight:800;font-size:17px;line-height:1.4;margin-bottom:30px;max-width:30ch;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.bubble::before{content:"";position:absolute;bottom:-9px;inset-inline-start:18px;width:20px;height:14px;background:var(--sand);clip-path:polygon(0 0,100% 0,0 100%)}
+.bubble.pop{animation:bubblePop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bubblePop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.pashaBox.big .bubble{font-size:20px}
+.pasha .pw1,.pasha .pw2,.pasha .pw3{position:absolute;inset:0;transform-origin:50% 100%}
+.pasha .pw2{animation:breatheP 4.2s ease-in-out infinite}
+.pasha .pw3{animation:swayP 7s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));transition:filter .25s}
+.pasha:not(.isfull) .pw3{-webkit-mask-image:linear-gradient(#000 80%,transparent 100%);mask-image:linear-gradient(#000 80%,transparent 100%)}
+.pashaBox.mini .pw2,.pashaBox.mini .pw3{animation:none;-webkit-mask-image:none;mask-image:none;filter:none}
+.pashaBox.mini .pw3{transform:scale(2.15);transform-origin:50% 17%}
+.pasha .ps{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .09s linear;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.pasha .ps.on{opacity:1}
+@keyframes breatheP{50%{transform:scaleY(1.012) translateY(-1px)}}
+@keyframes swayP{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.6deg)}}
+.pasha .fx{position:absolute;pointer-events:none;opacity:0}
+.pasha .bang{width:20%;right:4%;top:0}
+.pasha .spark{width:100%;height:100%;left:0;top:0}
+.pasha .drop{width:7%;right:18%;top:24%}
+.pasha .prays{position:absolute;left:50%;top:18%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,70,50,0) 0 7deg,rgba(255,70,50,.42) 7deg 9deg);-webkit-mask-image:radial-gradient(circle,transparent 18%,#000 30%,transparent 62%);mask-image:radial-gradient(circle,transparent 18%,#000 30%,transparent 62%)}
+.pasha .pglow{position:absolute;left:50%;top:40%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,rgba(255,214,90,.55),rgba(255,214,90,0) 62%)}
+.pasha.pop .pw1{animation:popP .4s cubic-bezier(.2,1.7,.4,1)}
+@keyframes popP{0%{transform:scale(.93,1.05)}55%{transform:scale(1.045,.97)}100%{transform:none}}
+.pasha.talk .pw1{animation:popP .4s cubic-bezier(.2,1.7,.4,1),talkP 1.6s ease-in-out .4s}
+@keyframes talkP{0%,100%{transform:translateY(0) rotate(0)}18%{transform:translateY(-5px) rotate(-1.4deg)}42%{transform:translateY(0) rotate(1deg)}66%{transform:translateY(-4px) rotate(-.8deg)}85%{transform:translateY(0) rotate(.4deg)}}
+.pasha.happy .pw1{animation:popP .4s cubic-bezier(.2,1.7,.4,1),hopP .55s ease-in-out .4s 2}
+@keyframes hopP{0%{transform:none}40%{transform:translateY(-16px) scale(.98,1.04) rotate(-2deg)}75%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}
+.pasha.happy .spark,.pasha.win .spark{opacity:1;animation:twinkleP .9s ease-out}
+.pasha.win .spark{animation:twinkleP .9s ease-out 3}
+@keyframes twinkleP{0%{opacity:0;transform:scale(.5) rotate(-20deg)}35%{opacity:1;transform:scale(1.08) rotate(6deg)}100%{opacity:.85;transform:none}}
+.pasha.sad .pw1{animation:popP .4s cubic-bezier(.2,1.7,.4,1),sadP 1s ease-out .4s forwards}
+@keyframes sadP{to{transform:translateY(6px) scale(1,.985) rotate(1.6deg)}}
+.pasha.sad .pw3{filter:saturate(.72) brightness(.92) drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.pasha.sad .drop{opacity:1;animation:dropP 1.3s ease-in infinite}
+@keyframes dropP{0%{transform:translateY(-6px) scale(.6);opacity:0}25%{opacity:1;transform:none}100%{transform:translateY(46px);opacity:0}}
+.pasha.shock .pw1{animation:shockP .5s cubic-bezier(.2,1.9,.4,1),trembleP .09s linear .5s 14 alternate}
+@keyframes shockP{0%{transform:scale(.9)}45%{transform:scale(1.1) rotate(-1.5deg)}100%{transform:scale(1.03)}}
+@keyframes trembleP{from{transform:scale(1.03) translateX(-2px)}to{transform:scale(1.03) translateX(2px)}}
+.pasha.shock .pglow{opacity:1;background:radial-gradient(circle,rgba(255,70,50,.5),rgba(255,70,50,0) 62%)}
+.pasha.shock .bang{opacity:1;animation:bangP .5s cubic-bezier(.2,1.9,.4,1)}
+@keyframes bangP{0%{transform:scale(0) rotate(-30deg)}100%{transform:none}}
+.pasha.shock .prays{opacity:1;animation:raysP 1.8s linear infinite}
+@keyframes raysP{to{transform:translate(-50%,-50%) rotate(40deg)}}
+.pasha.win .pw1{animation:popP .4s cubic-bezier(.2,1.7,.4,1),jumpP .62s cubic-bezier(.3,1.6,.5,1) .4s 3}
+@keyframes jumpP{0%{transform:none}38%{transform:translateY(-30px) scale(.97,1.05)}72%{transform:translateY(0) scale(1.05,.95)}100%{transform:none}}
+.pasha.win .pglow{opacity:1;animation:glowP .9s ease-in-out infinite alternate}
+@keyframes glowP{from{transform:translate(-50%,-50%) scale(.92)}to{transform:translate(-50%,-50%) scale(1.06)}}
+
+.pashaBox.mini .fx,.pashaBox.mini .prays,.pashaBox.mini .pglow{display:none}
+.pashaBox.big .pasha{animation:swoop 1s cubic-bezier(.2,1,.3,1) both}
+@keyframes swoop{from{transform:translateY(40px) scale(.9);opacity:0}to{transform:none;opacity:1}}
